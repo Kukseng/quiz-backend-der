@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "quiz")
+@Table(name = "quizzes")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -31,6 +31,9 @@ public class Quiz {
 
     @Column(columnDefinition = "TEXT")
     private String description;
+
+    @OneToMany(mappedBy = "quiz")
+    private List<Rating> ratings;
 
     @Column(length = 500)
     private String thumbnailUrl;
@@ -65,6 +68,8 @@ public class Quiz {
 
     @OneToMany(mappedBy = "quiz")
     private List<QuizSession> sessions;
+
+
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)

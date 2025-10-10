@@ -14,7 +14,7 @@ public class DTOsException {
     public ResponseEntity<?> handleValidationErrors(MethodArgumentNotValidException e) {
         ErrorResponse <?> errorResponse = ErrorResponse
                 .builder()
-                .message(e.getBindingResult().getAllErrors().getFirst().getDefaultMessage())
+                .message(e.getBindingResult().getAllErrors().get(0).getDefaultMessage())
                 .code(e.getStatusCode().value())
                 .timestamp(LocalDateTime.now())
                 .details(e.getMessage())

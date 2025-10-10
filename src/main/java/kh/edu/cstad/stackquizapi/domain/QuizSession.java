@@ -81,46 +81,37 @@ public class QuizSession {
     @Column(columnDefinition = "jsonb")
     private JsonNode leaderboardData;
 
-    // =================== KAHOOT-STYLE SETTINGS ===================
+    @Column(name = "session_time_limit")
+    private Integer sessionTimeLimit; // Total session time limit in minutes
 
-    // Time Settings
-    @Column(name = "scheduled_start_time")
-    private LocalDateTime scheduledStartTime;
+
+//
+@Column(name = "scheduled_start_time")
+private LocalDateTime scheduledStartTime;
 
     @Column(name = "scheduled_end_time")
     private LocalDateTime scheduledEndTime;
 
-    @Column(name = "default_question_time_limit")
-    private Integer defaultQuestionTimeLimit = 30;
-
-    @Column(name = "session_time_limit")
-    private Integer sessionTimeLimit; // Total session time limit in minutes
-
-    // Participation Settings
     @Column(name = "max_attempts")
-    private Integer maxAttempts = 1;
-
-    @Column(name = "max_participants")
-    private Integer maxParticipants = 100;
+    private Integer maxAttempts;
 
     @Column(name = "allow_join_in_progress")
-    private Boolean allowJoinInProgress = false;
+    private Boolean allowJoinInProgress;
 
-    @Column(name = "require_nickname")
-    private Boolean requireNickname = true;
-
-    @Column(name = "allow_anonymous")
-    private Boolean allowAnonymous = true;
-
-    // Quiz Behavior Settings
     @Column(name = "shuffle_questions")
-    private Boolean shuffleQuestions = false;
+    private Boolean shuffleQuestions;
 
     @Column(name = "show_correct_answers")
-    private Boolean showCorrectAnswers = true;
+    private Boolean showCorrectAnswers;
 
-    @Column(name = "allow_review")
-    private Boolean allowReview = false;
+    @Column(name = "default_question_time_limit")
+    private Integer defaultQuestionTimeLimit;
+
+    @Column(name = "max_participants")
+    private Integer maxParticipants;
+
+//
+
 
     // Display Settings
     @Column(name = "show_leaderboard")
@@ -132,26 +123,8 @@ public class QuizSession {
     @Column(name = "play_sound")
     private Boolean playSound = true;
 
-    // Advanced Settings
-    @Column(name = "description", length = 1000)
-    private String description;
-
-    @Type(JsonType.class)
-    @Column(name = "tags", columnDefinition = "jsonb")
-    private JsonNode tags; // Array of tags
-
     @Column(name = "is_public")
     private Boolean isPublic = true;
-
-    @Column(name = "password")
-    private String password; // For private sessions
-
-    // Additional Metadata
-    @Column(name = "created_by_ip")
-    private String createdByIp;
-
-    @Column(name = "last_activity")
-    private LocalDateTime lastActivity;
 
     @Column(name = "completion_rate")
     private Double completionRate = 0.0;
@@ -166,8 +139,8 @@ public class QuizSession {
     @Column(name = "correct_answers")
     private Integer correctAnswers = 0;
 
-    @Column(name = "session_duration_minutes")
-    private Integer sessionDurationMinutes;
+//    @Column(name = "session_duration_minutes")
+//    private Integer sessionDurationMinutes;
 
     // Convenience methods for business logic
     public boolean isScheduled() {
@@ -189,24 +162,12 @@ public class QuizSession {
                 (status == Status.IN_PROGRESS && Boolean.TRUE.equals(allowJoinInProgress));
     }
 
-    public boolean hasPassword() {
-        return password != null && !password.trim().isEmpty();
-    }
+
 
     public boolean isAtCapacity() {
         return totalParticipants >= maxParticipants;
     }
 
-    public void updateLastActivity() {
-        this.lastActivity = LocalDateTime.now();
-    }
-
-    public void calculateSessionDuration() {
-        if (startTime != null && endTime != null) {
-            long minutes = java.time.Duration.between(startTime, endTime).toMinutes();
-            this.sessionDurationMinutes = (int) minutes;
-        }
-    }
 
     public void updateStatistics(int totalAnswers, int correctAnswers, double averageScore) {
         this.totalAnswers = totalAnswers;

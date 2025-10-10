@@ -326,7 +326,7 @@ public class AuthServiceImpl implements AuthService {
 
         if (!existingUsers.isEmpty()) {
             // ===== EXISTING user in KC =====
-            UserRepresentation existingUser = existingUsers.getFirst();
+              UserRepresentation existingUser = existingUsers.get(0);
             userId = existingUser.getId();
             kcUsername = existingUser.getUsername();
             log.info("User already exists in Keycloak: {}", userId);

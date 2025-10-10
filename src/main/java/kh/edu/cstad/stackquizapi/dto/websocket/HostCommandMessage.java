@@ -1,26 +1,36 @@
 package kh.edu.cstad.stackquizapi.dto.websocket;
 
 import kh.edu.cstad.stackquizapi.util.HostCommand;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
-@Data
-@EqualsAndHashCode(callSuper = true)
-@NoArgsConstructor
-public class HostCommandMessage extends WebSocketMessage {
-    private HostCommand command;   // enum instead of String
-    private String hostNickname;
-    private Object commandData;
+import java.time.LocalDateTime;
 
-    public HostCommandMessage(String sessionId,
-                              String senderNickname,
-                              HostCommand command,
-                              String hostNickname,
-                              Object commandData) {
-        super("HOST_COMMAND", sessionId, senderNickname);
-        this.command = command;
-        this.hostNickname = hostNickname;
-        this.commandData = commandData;
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class HostCommandMessage {
+    private HostCommand command;
+    private String sessionId;
+
+    // ✅ ADDED: Session settings for START_SESSION command
+    private SessionSettings settings;
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class SessionSettings {
+        private LocalDateTime scheduledStartTime;
+        private LocalDateTime scheduledEndTime;
+        private String mode;  // "SYNC" or "ASYNC"
+        private Integer maxAttempts;
+        private Boolean allowJoinInProgress;
+        private Boolean shuffleQuestions;
+        private Boolean showCorrectAnswers;
+        private Integer defaultQuestionTimeLimit;
+        private Integer maxParticipants;
     }
 }

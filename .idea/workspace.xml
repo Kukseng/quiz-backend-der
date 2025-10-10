@@ -1,9 +1,378 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;last_opened_file_path&quot;: &quot;/home/kukseng/StackQuiz/backend&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;
-  }
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="e7a12e37-e1ab-4543-aba0-e034f1182990" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/domain/QuizReport.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/domain/Rating.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/dto/request/RatingRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/dto/response/RatingResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/mapper/RatingMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/repository/QuizReportRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/repository/RatingRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/RatingService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/impl/RatingServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.14.3/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14.3/checksums/checksums.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.14.3/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14.3/executionHistory/executionHistory.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.14.3/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14.3/executionHistory/executionHistory.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/fileHashes.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/fileHashes.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/resourceHashesCache.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/cache.properties" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/cache.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/StackquizApiApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/StackquizApiApplication.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/AppConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/AppConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/CorsConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/CorsConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/HttpClientConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/HttpClientConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/SwaggerConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/SwaggerConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/WebClientConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/WebClientConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/WebSocketConfig$1$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/WebSocketConfig$1$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/WebSocketConfig$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/WebSocketConfig$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/WebSocketConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/WebSocketConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/WebSocketEventListener.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/config/WebSocketEventListener.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/AuthController.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/AuthController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/CategoryController.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/CategoryController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/LeaderboardController.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/LeaderboardController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/OptionController.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/OptionController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/ParticipantAnswerController.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/ParticipantAnswerController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/ParticipantController.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/ParticipantController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/QuestionController.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/QuestionController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/QuizController.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/QuizController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/QuizSessionController.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/QuizSessionController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/SessionReportController.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/SessionReportController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/UserController.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/UserController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/WebSocketController$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/WebSocketController$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/WebSocketController.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/controller/WebSocketController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Answer.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Answer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Avatar.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Avatar.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/BackgroundTemplate.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/BackgroundTemplate.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Category.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Category.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Leaderboard.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Leaderboard.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Media.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Media.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Option.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Option.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Participant.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Participant.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/ParticipantAnswer.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/ParticipantAnswer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Question.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Question.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Quiz.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Quiz.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/QuizCategory.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/QuizCategory.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/QuizEvent.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/QuizEvent.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/QuizSession.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/QuizSession.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Report.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Report.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Role.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/Role.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/SessionReport.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/SessionReport.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/User.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/User.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/UserRole.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/domain/UserRole.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/AddOptionRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/AddOptionRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/AnswerRequest$AnswerRequestBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/AnswerRequest$AnswerRequestBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/AnswerRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/AnswerRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/AssignRoleRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/AssignRoleRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/BulkAnswerRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/BulkAnswerRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/CategoryRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/CategoryRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/CreateAvatarRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/CreateAvatarRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/CreateQuestionRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/CreateQuestionRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/CreateQuizRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/CreateQuizRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/CreateUserRequest$CreateUserRequestBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/CreateUserRequest$CreateUserRequestBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/CreateUserRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/CreateUserRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/HistoricalLeaderboardRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/HistoricalLeaderboardRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/JoinSessionRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/JoinSessionRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/LeaderboardRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/LeaderboardRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/LeaderboardSubscriptionRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/LeaderboardSubscriptionRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/LoginRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/LoginRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/OAuthRegisterRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/OAuthRegisterRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/ParticipantRedisData$ParticipantRedisDataBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/ParticipantRedisData$ParticipantRedisDataBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/ParticipantRedisData.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/ParticipantRedisData.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/QuizUpdate.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/QuizUpdate.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/RegisterRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/RegisterRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/ResetPasswordRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/ResetPasswordRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/SessionCreateRequest$SessionCreateRequestBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/SessionCreateRequest$SessionCreateRequestBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/SessionCreateRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/SessionCreateRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/SingleAnswerRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/SingleAnswerRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/SubmitAnswerRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/SubmitAnswerRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/UpdateOptionRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/UpdateOptionRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/UpdateQuestionRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/UpdateQuestionRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/UpdateUserRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/request/UpdateUserRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/AnswerResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/AnswerResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/AnswerSummaryResponse$AnswerSummaryResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/AnswerSummaryResponse$AnswerSummaryResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/AnswerSummaryResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/AnswerSummaryResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/ApiResponse$ApiResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/ApiResponse$ApiResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/ApiResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/ApiResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/AvatarResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/AvatarResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/BackgroundTemplateResponse$BackgroundTemplateResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/BackgroundTemplateResponse$BackgroundTemplateResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/BackgroundTemplateResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/BackgroundTemplateResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/CategoryResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/CategoryResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/HistoricalLeaderboardResponse$HistoricalLeaderboardResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/HistoricalLeaderboardResponse$HistoricalLeaderboardResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/HistoricalLeaderboardResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/HistoricalLeaderboardResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LeaderboardResponse$LeaderboardEntry$LeaderboardEntryBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LeaderboardResponse$LeaderboardEntry$LeaderboardEntryBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LeaderboardResponse$LeaderboardEntry.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LeaderboardResponse$LeaderboardEntry.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LeaderboardResponse$LeaderboardResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LeaderboardResponse$LeaderboardResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LeaderboardResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LeaderboardResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LiveLeaderboardUpdate$LiveLeaderboardUpdateBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LiveLeaderboardUpdate$LiveLeaderboardUpdateBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LiveLeaderboardUpdate.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LiveLeaderboardUpdate.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LoginResponse$LoginResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LoginResponse$LoginResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LoginResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/LoginResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/MediaResponse$MediaResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/MediaResponse$MediaResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/MediaResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/MediaResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/OptionResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/OptionResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/ParticipantAnswerResponse$ParticipantAnswerResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/ParticipantAnswerResponse$ParticipantAnswerResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/ParticipantAnswerResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/ParticipantAnswerResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/ParticipantRankResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/ParticipantRankResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/ParticipantResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/ParticipantResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/QuestionResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/QuestionResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/QuestionStatisticsResponse$QuestionStatisticsResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/QuestionStatisticsResponse$QuestionStatisticsResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/QuestionStatisticsResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/QuestionStatisticsResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/QuizResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/QuizResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/RegisterResponse$RegisterResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/RegisterResponse$RegisterResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/RegisterResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/RegisterResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/SessionReportResponse$SessionReportResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/SessionReportResponse$SessionReportResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/SessionReportResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/SessionReportResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/SessionResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/SessionResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/SessionStats$SessionStatsBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/SessionStats$SessionStatsBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/SessionStats.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/SessionStats.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/SubmitAnswerResponse$SubmitAnswerResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/SubmitAnswerResponse$SubmitAnswerResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/SubmitAnswerResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/SubmitAnswerResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/TokenResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/TokenResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/UserProfileResponse$UserProfileResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/UserProfileResponse$UserProfileResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/UserProfileResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/UserProfileResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/UserResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/response/UserResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/AnswerSubmissionMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/AnswerSubmissionMessage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/GameStateMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/GameStateMessage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/HostCommandMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/HostCommandMessage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/JoinSessionMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/JoinSessionMessage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/LeaderboardMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/LeaderboardMessage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/ParticipantMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/ParticipantMessage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/ParticipantProgressMessage$ParticipantProgressMessageBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/ParticipantProgressMessage$ParticipantProgressMessageBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/ParticipantProgressMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/ParticipantProgressMessage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/QuestionMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/QuestionMessage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/WebSocketMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/dto/websocket/WebSocketMessage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/ApiResponse$ApiResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/ApiResponse$ApiResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/ApiResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/ApiResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/DTOsException.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/DTOsException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/EnumException.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/EnumException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/ErrorResponse$ErrorResponseBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/ErrorResponse$ErrorResponseBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/ErrorResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/ErrorResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/NotFoundException.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/NotFoundException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/ServiceException.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/exception/ServiceException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/init/CategoryTypeInitialize.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/init/CategoryTypeInitialize.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/CategoryMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/CategoryMapper.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/CategoryMapperImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/CategoryMapperImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/OptionMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/OptionMapper.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/OptionMapperImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/OptionMapperImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/ParticipantMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/ParticipantMapper.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/ParticipantMapperImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/ParticipantMapperImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/QuestionMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/QuestionMapper.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/QuestionMapperImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/QuestionMapperImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/QuizMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/QuizMapper.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/QuizMapperImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/QuizMapperImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/QuizSessionMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/QuizSessionMapper.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/QuizSessionMapperImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/QuizSessionMapperImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/UserMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/UserMapper.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/UserMapperImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/mapper/UserMapperImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/AvatarRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/AvatarRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/CategoryRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/CategoryRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/OptionRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/OptionRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/ParticipantAnswerRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/ParticipantAnswerRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/ParticipantRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/ParticipantRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/QuestionRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/QuestionRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/QuizCategoryRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/QuizCategoryRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/QuizRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/QuizRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/QuizSessionRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/QuizSessionRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/RoleRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/RoleRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/SessionReportRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/SessionReportRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/UserRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/repository/UserRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/security/KeycloakAdminConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/security/KeycloakAdminConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/security/KeycloakSecurityConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/security/KeycloakSecurityConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/AuthService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/AuthService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/AvatarService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/AvatarService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/CategoryService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/CategoryService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/LeaderboardService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/LeaderboardService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/OptionService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/OptionService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/ParticipantAnswerService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/ParticipantAnswerService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/ParticipantService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/ParticipantService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/QuestionService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/QuestionService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/QuizCategoryService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/QuizCategoryService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/QuizService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/QuizService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/QuizSessionService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/QuizSessionService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/RoleService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/RoleService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/SessionReportService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/SessionReportService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/UserService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/UserService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/WebSocketService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/WebSocketService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/AuthServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/AuthServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/CategoryServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/CategoryServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/LeaderboardServiceImpl$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/LeaderboardServiceImpl$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/LeaderboardServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/LeaderboardServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/OptionServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/OptionServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/ParticipantAnswerServiceImpl$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/ParticipantAnswerServiceImpl$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/ParticipantAnswerServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/ParticipantAnswerServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/ParticipantServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/ParticipantServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/QuestionServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/QuestionServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/QuizServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/QuizServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/QuizSessionServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/QuizSessionServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/RoleServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/RoleServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/SessionReportServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/SessionReportServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/UserServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/UserServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/WebSocketServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/service/impl/WebSocketServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/CategoryUtil.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/CategoryUtil.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/GenderUtil.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/GenderUtil.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/HostCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/HostCommand.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/ParticipantAction.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/ParticipantAction.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/QuestionType.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/QuestionType.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/QuizDifficultyType.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/QuizDifficultyType.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/QuizMode.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/QuizMode.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/RoleType.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/RoleType.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/Status.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/Status.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/StatusSession.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/StatusSession.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/TimeLimitRangeInSecond.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/TimeLimitRangeInSecond.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/VisibilityType.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/kh/edu/cstad/stackquizapi/util/VisibilityType.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/generated/sources/annotationProcessor/java/main/kh/edu/cstad/stackquizapi/mapper/CategoryMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/build/generated/sources/annotationProcessor/java/main/kh/edu/cstad/stackquizapi/mapper/CategoryMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/generated/sources/annotationProcessor/java/main/kh/edu/cstad/stackquizapi/mapper/OptionMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/build/generated/sources/annotationProcessor/java/main/kh/edu/cstad/stackquizapi/mapper/OptionMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/generated/sources/annotationProcessor/java/main/kh/edu/cstad/stackquizapi/mapper/ParticipantMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/build/generated/sources/annotationProcessor/java/main/kh/edu/cstad/stackquizapi/mapper/ParticipantMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/generated/sources/annotationProcessor/java/main/kh/edu/cstad/stackquizapi/mapper/QuestionMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/build/generated/sources/annotationProcessor/java/main/kh/edu/cstad/stackquizapi/mapper/QuestionMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/generated/sources/annotationProcessor/java/main/kh/edu/cstad/stackquizapi/mapper/QuizMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/build/generated/sources/annotationProcessor/java/main/kh/edu/cstad/stackquizapi/mapper/QuizMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/generated/sources/annotationProcessor/java/main/kh/edu/cstad/stackquizapi/mapper/QuizSessionMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/build/generated/sources/annotationProcessor/java/main/kh/edu/cstad/stackquizapi/mapper/QuizSessionMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/generated/sources/annotationProcessor/java/main/kh/edu/cstad/stackquizapi/mapper/UserMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/build/generated/sources/annotationProcessor/java/main/kh/edu/cstad/stackquizapi/mapper/UserMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/problems/problems-report.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gradlew" beforeDir="false" afterPath="$PROJECT_DIR$/gradlew" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/controller/QuizSessionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/controller/QuizSessionController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/controller/WebSocketController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/controller/WebSocketController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/domain/Quiz.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/domain/Quiz.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/domain/QuizSession.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/domain/QuizSession.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/domain/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/domain/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/dto/request/SessionCreateRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/dto/request/SessionCreateRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/dto/websocket/HostCommandMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/dto/websocket/HostCommandMessage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/dto/websocket/ParticipantProgressMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/dto/websocket/ParticipantProgressMessage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/exception/DTOsException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/exception/DTOsException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/security/KeycloakSecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/security/KeycloakSecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/QuizSessionService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/QuizSessionService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/WebSocketService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/WebSocketService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/impl/AuthServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/impl/AuthServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/impl/LeaderboardServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/impl/LeaderboardServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/impl/ParticipantServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/impl/ParticipantServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/impl/QuizSessionServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/impl/QuizSessionServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/impl/WebSocketServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/kh/edu/cstad/stackquizapi/service/impl/WebSocketServiceImpl.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="stackquiz-api" type="f1a62948:ProjectNode" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
 }</component>
+  <component name="ProjectId" id="33gafOMEekbypUB0qLpeLIq0bde" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.Build final_fixed_backend.executor": "Run",
+    "Gradle.Build fixed_backend_FINAL_ALL_BUGS.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "Spring Boot.StackquizApiApplication.executor": "Run",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/kukseng/Desktop/b/fixed_backend_FINAL_ALL_BUGS",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="kh.edu.cstad.stackquizapi.repository" />
+      <recent name="kh.edu.cstad.stackquizapi.mapper" />
+      <recent name="kh.edu.cstad.stackquizapi.domain" />
+      <recent name="kh.edu.cstad.stackquizapi.service.impl" />
+      <recent name="kh.edu.cstad.stackquizapi.dto.response" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="StackquizApiApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="stackquiz-api.main" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="kh.edu.cstad.stackquizapi.StackquizApiApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.26199.169" />
+        <option value="bundled-js-predefined-d6986cc7102b-9c94529fcfe0-JavaScript-IU-252.26199.169" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="StructureViewState">
+    <option name="selectedTab" value="Physical" />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="e7a12e37-e1ab-4543-aba0-e034f1182990" name="Changes" comment="" />
+      <created>1759741271908</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1759741271908</updated>
+      <workItem from="1759741272954" duration="4781000" />
+      <workItem from="1759804459361" duration="9767000" />
+      <workItem from="1759992513186" duration="6126000" />
+      <workItem from="1760021571073" duration="1703000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
 </project>

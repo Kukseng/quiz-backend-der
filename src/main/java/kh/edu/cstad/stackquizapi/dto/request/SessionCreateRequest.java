@@ -14,7 +14,7 @@ public record SessionCreateRequest(
 
         String sessionName,
         QuizMode mode,
-        // Kahoot-style quiz settings
+
         LocalDateTime scheduledStartTime,
         LocalDateTime scheduledEndTime,
 
@@ -26,24 +26,23 @@ public record SessionCreateRequest(
         Boolean showCorrectAnswers,
         Boolean allowReview,
 
-        // Time settings
-        Integer defaultQuestionTimeLimit,
-        Integer sessionTimeLimit, // Total session time limit in minutes
 
-        // Participation settings
+        Integer defaultQuestionTimeLimit,
+        Integer sessionTimeLimit,
+
+
         Integer maxParticipants,
         Boolean requireNickname,
         Boolean allowAnonymous,
 
-        // Display settings
+
         Boolean showLeaderboard,
         Boolean showProgress,
         Boolean playSound,
 
-        // Advanced settings
-        String description,
-        String[] tags,
-        Boolean isPublic,
-        String password // For private sessions
+
+
+        Boolean isPublic
+
 ) {
 }

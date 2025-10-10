@@ -7,6 +7,7 @@ import kh.edu.cstad.stackquizapi.dto.request.SessionCreateRequest;
 import kh.edu.cstad.stackquizapi.dto.request.SubmitAnswerRequest;
 import kh.edu.cstad.stackquizapi.dto.response.SessionResponse;
 import kh.edu.cstad.stackquizapi.dto.response.SubmitAnswerResponse;
+import kh.edu.cstad.stackquizapi.dto.websocket.HostCommandMessage;
 import org.springframework.security.oauth2.jwt.Jwt;
 
 import java.util.List;
@@ -20,6 +21,7 @@ public interface QuizSessionService {
     SessionResponse endSession(String sessionId);
     void pauseSession(String sessionId);
     void submitAnswer(String sessionCode, String participantId, String selectedOptionId);
+    SessionResponse startSessionWithSettings(String sessionCode, HostCommandMessage.SessionSettings settings);
     // ✅ Question flow
     Question advanceToNextQuestion(String sessionId);
     Question getCurrentQuestion(String sessionId);
@@ -38,4 +40,5 @@ public interface QuizSessionService {
     // ✅ Optional: allow late joiners
 
     SessionResponse setAllowJoinInProgress(String sessionId, boolean allow);
+    SessionResponse toSessionResponse(QuizSession quizSession);
 }

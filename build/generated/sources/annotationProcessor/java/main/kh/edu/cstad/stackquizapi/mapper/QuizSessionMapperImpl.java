@@ -10,8 +10,8 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-10-05T15:40:01+0700",
-    comments = "version: 1.6.3, compiler: IncrementalProcessingEnvironment from gradle-language-java-8.14.3.jar, environment: Java 21.0.8 (Microsoft)"
+    date = "2025-10-10T09:52:33+0700",
+    comments = "version: 1.6.3, compiler: IncrementalProcessingEnvironment from gradle-language-java-8.5.jar, environment: Java 21.0.8 (Microsoft)"
 )
 @Component
 public class QuizSessionMapperImpl implements QuizSessionMapper {
@@ -65,25 +65,19 @@ public class QuizSessionMapperImpl implements QuizSessionMapper {
 
         quizSession.setSessionName( sessionCreateRequest.sessionName() );
         quizSession.setMode( sessionCreateRequest.mode() );
+        quizSession.setSessionTimeLimit( sessionCreateRequest.sessionTimeLimit() );
         quizSession.setScheduledStartTime( sessionCreateRequest.scheduledStartTime() );
         quizSession.setScheduledEndTime( sessionCreateRequest.scheduledEndTime() );
-        quizSession.setDefaultQuestionTimeLimit( sessionCreateRequest.defaultQuestionTimeLimit() );
-        quizSession.setSessionTimeLimit( sessionCreateRequest.sessionTimeLimit() );
         quizSession.setMaxAttempts( sessionCreateRequest.maxAttempts() );
-        quizSession.setMaxParticipants( sessionCreateRequest.maxParticipants() );
         quizSession.setAllowJoinInProgress( sessionCreateRequest.allowJoinInProgress() );
-        quizSession.setRequireNickname( sessionCreateRequest.requireNickname() );
-        quizSession.setAllowAnonymous( sessionCreateRequest.allowAnonymous() );
         quizSession.setShuffleQuestions( sessionCreateRequest.shuffleQuestions() );
         quizSession.setShowCorrectAnswers( sessionCreateRequest.showCorrectAnswers() );
-        quizSession.setAllowReview( sessionCreateRequest.allowReview() );
+        quizSession.setDefaultQuestionTimeLimit( sessionCreateRequest.defaultQuestionTimeLimit() );
+        quizSession.setMaxParticipants( sessionCreateRequest.maxParticipants() );
         quizSession.setShowLeaderboard( sessionCreateRequest.showLeaderboard() );
         quizSession.setShowProgress( sessionCreateRequest.showProgress() );
         quizSession.setPlaySound( sessionCreateRequest.playSound() );
-        quizSession.setDescription( sessionCreateRequest.description() );
-        quizSession.setTags( map( sessionCreateRequest.tags() ) );
         quizSession.setIsPublic( sessionCreateRequest.isPublic() );
-        quizSession.setPassword( sessionCreateRequest.password() );
 
         return quizSession;
     }

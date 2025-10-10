@@ -80,16 +80,15 @@ public class WebSocketServiceImpl implements WebSocketService {
 
     /**
      * Send message to specific participant by participant ID (for individual progression)
-     * ✅ FIXED: Use convertAndSendToUser to send to participant's personal queue
+     *  Use convertAndSendToUser to send to participant's personal queue
      */
     @Override
     public void sendToParticipant(String sessionCode, String participantId, Object message) {
-        // ✅ FIXED: Send to /user/{participantId}/queue/question
-        // The participant subscribes to /user/queue/question
-        // Spring automatically routes to /user/{sessionId}/queue/question
+        // FIXED: Include session code in the destination path to match frontend subscription
+        // Frontend subscribes to: /user/queue/session/{sessionCode}/question
         messagingTemplate.convertAndSendToUser(
-            participantId,           // User identifier (participant ID)
-            "/queue/question",       // Destination queue
+            participantId,                                    // User identifier (participant ID)
+            "/queue/session/" + sessionCode + "/question",   // Destination queue with session code
             message
         );
         log.debug("Sent message to participant {} in session {}: {}", participantId, sessionCode, message.getClass().getSimpleName());
@@ -134,9 +133,76 @@ public class WebSocketServiceImpl implements WebSocketService {
                 sessionCode, message.participantNickname(), message.currentQuestion());
     }
 
+    // =================== NEW REAL-TIME METHODS ===================
+
+    /**
+     * Send score update to specific participant
+     */
+    @Override
+    public void sendScoreUpdateToParticipant(String sessionCode, String participantId, ScoreUpdateMessage message) {
+        messagingTemplate.convertAndSendToUser(
+            participantId,
+            "/queue/session/" + sessionCode + "/score",
+            message
+        );
+        log.debug("Sent score update to participant {} in session {}: {} points", 
+                participantId, sessionCode, message.getPointsEarned());
+    }
+
+    /**
+     * Send answer feedback to specific participant
+     */
+    @Override
+    public void sendAnswerFeedbackToParticipant(String sessionCode, String participantId, AnswerFeedbackMessage message) {
+        messagingTemplate.convertAndSendToUser(
+            participantId,
+            "/queue/session/" + sessionCode + "/feedback",
+            message
+        );
+        log.debug("Sent answer feedback to participant {} in session {}: {} ({})", 
+                participantId, sessionCode, message.getIsCorrect() ? "CORRECT" : "INCORRECT", message.getPointsEarned());
+    }
+
+    /**
+     * Send ranking update to specific participant
+     */
+    @Override
+    public void sendRankingUpdateToParticipant(String sessionCode, String participantId, ParticipantRankingMessage message) {
+        messagingTemplate.convertAndSendToUser(
+            participantId,
+            "/queue/session/" + sessionCode + "/ranking",
+            message
+        );
+        log.debug("Sent ranking update to participant {} in session {}: rank {} ({})", 
+                participantId, sessionCode, message.getCurrentRank(), message.getRankChange());
+    }
+
+    /**
+     * Broadcast host progress updates
+     */
+    @Override
+    public void broadcastHostProgress(String sessionCode, HostProgressMessage message) {
+        String topic = "/topic/session/" + sessionCode + "/host-progress";
+        messagingTemplate.convertAndSend(topic, message);
+        log.debug("Broadcasted host progress to session {}: {}/{} participants answered", 
+                sessionCode, message.getParticipantsAnswered(), message.getTotalParticipants());
+    }
+
+    /**
+     * Broadcast live session statistics
+     */
+    @Override
+    public void broadcastLiveStats(String sessionCode, LiveStatsMessage message) {
+        String topic = "/topic/session/" + sessionCode + "/live-stats";
+        messagingTemplate.convertAndSend(topic, message);
+        log.debug("Broadcasted live stats to session {}: {} active participants", 
+                sessionCode, message.getActiveParticipants());
+    }
+
     /**
      * Send message directly to host
      */
+    @Override
     public void sendToHost(String sessionCode, Object message) {
         String topic = "/topic/session/" + sessionCode + "/host";
         messagingTemplate.convertAndSend(topic, message);

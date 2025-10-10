@@ -10,8 +10,9 @@ public record ParticipantProgressMessage(
         Integer currentQuestion,
         Integer totalQuestions,
         Integer totalScore,
+        Integer currentRank,
         Boolean isCompleted,
-        String action, // "QUESTION_STARTED", "QUESTION_ANSWERED", "PARTICIPANT_COMPLETED"
+        String action,
         Long timestamp
 ) {
     public ParticipantProgressMessage {

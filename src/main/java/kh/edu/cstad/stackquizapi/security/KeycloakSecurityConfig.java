@@ -88,7 +88,8 @@ public class KeycloakSecurityConfig {
 
                                 .requestMatchers("/ws/**").permitAll()
                                 .requestMatchers("/api/v1/auth/**").permitAll()
-
+                                .requestMatchers("/api/v1/host/**").permitAll()
+                                .requestMatchers("/api/v1/enhanced-leaderboard/**").permitAll()
 //                        // Allow participant public endpoints (joining sessions, submitting answers)
                                 .requestMatchers(HttpMethod.GET, "/api/v1/participants/session/*/can-join").permitAll()
                                 .requestMatchers(HttpMethod.GET, "/api/v1/participants/session/*/nickname-available").permitAll()

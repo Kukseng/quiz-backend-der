@@ -29,15 +29,22 @@ public class WebSocketController {
             @Payload HostCommandMessage commandMsg
     ) {
         log.info("Host command: {} for session {}", commandMsg.getCommand(), sessionId);
+
         switch (commandMsg.getCommand()) {
-            case START_SESSION -> quizSessionService.startSession(sessionId);
+            case START_SESSION -> {
+                // ✅ FIXED: Pass settings to startSession
+                if (commandMsg.getSettings() != null) {
+                    quizSessionService.startSessionWithSettings(sessionId, commandMsg.getSettings());
+                } else {
+                    quizSessionService.startSession(sessionId);
+                }
+            }
             case NEXT_QUESTION -> quizSessionService.advanceToNextQuestion(sessionId);
             case PAUSE_SESSION -> quizSessionService.pauseSession(sessionId);
             case END_SESSION -> quizSessionService.endSession(sessionId);
             default -> log.warn("Unknown host command: {}", commandMsg.getCommand());
         }
     }
-
     // Participant joins session
     @MessageMapping("/session/{sessionId}/join")
     public void handleParticipantJoin(

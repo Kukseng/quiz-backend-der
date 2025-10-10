@@ -89,14 +89,14 @@ public class QuizSessionServiceImpl implements QuizSessionService, DisposableBea
         quizSession.setStatus(Status.WAITING);
         quizSession.setSessionCode(generateUniqueSessionCode());
 
-        // Ensure mode default (backwards compatibility)
+
         if (quizSession.getMode() == null) {
             quizSession.setMode(QuizMode.ASYNC);
         }
 
         QuizSession savedSession = quizSessionRepository.save(quizSession);
 
-        // Cache questions for this session
+
         cacheSessionQuestions(savedSession);
 
         leaderboardService.initializeSessionLeaderboard(savedSession.getId());
@@ -128,10 +128,10 @@ public class QuizSessionServiceImpl implements QuizSessionService, DisposableBea
                 .toList();
 
         String questionsKey = SESSION_QUESTIONS_PREFIX + session.getId();
-        // Clear any existing list first (defensive)
+
         redisTemplate.delete(questionsKey);
         for (Question q : questions) {
-            // q.getId() is a String (UUID). Store it directly.
+
             redisTemplate.opsForList().rightPush(questionsKey, q.getId());
         }
         redisTemplate.expire(questionsKey, java.time.Duration.ofHours(24));
@@ -142,9 +142,9 @@ public class QuizSessionServiceImpl implements QuizSessionService, DisposableBea
     @Override
     public void sendNextQuestionToParticipant(String participantId, String sessionId, int questionNumber) {
         try {
-            QuizSession session = quizSessionRepository.findById(sessionId)
+            QuizSession session = quizSessionRepository.findBySessionCode(sessionId)
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
-                            "Session not found with id: " + sessionId));
+                            "Session not found with code: " + sessionId));
             Quiz quiz = quizRepository.findByIdWithQuestions(session.getQuiz().getId())
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
                             "Quiz not found with id: " + session.getQuiz().getId()));
@@ -198,8 +198,7 @@ public class QuizSessionServiceImpl implements QuizSessionService, DisposableBea
             redisTemplate.opsForValue().set(progressKey, String.valueOf(questionNumber));
             redisTemplate.expire(progressKey, java.time.Duration.ofHours(24));
 
-            // Store question start-time for this participant (used to calculate time taken)
-            // Use the same key format calculateParticipantTimeTaken expects
+
             String startTimeKey = QUESTION_START_TIME_PREFIX + participantId + ":" + question.getId();
             redisTemplate.opsForValue().set(startTimeKey, String.valueOf(System.currentTimeMillis()));
             redisTemplate.expire(startTimeKey, java.time.Duration.ofHours(1));
@@ -259,7 +258,7 @@ public class QuizSessionServiceImpl implements QuizSessionService, DisposableBea
 
     private int calculateParticipantTimeTaken(String participantId, String questionId) {
         try {
-            // This is the same key format we set in sendNextQuestionToParticipant
+
             String startTimeKey = QUESTION_START_TIME_PREFIX + participantId + ":" + questionId;
             String startTimeStr = redisTemplate.opsForValue().get(startTimeKey);
 
@@ -277,6 +276,157 @@ public class QuizSessionServiceImpl implements QuizSessionService, DisposableBea
 
         return defaultTimeLimit;
     }
+//
+
+        @Override
+        public SessionResponse startSessionWithSettings(String sessionCode, HostCommandMessage.SessionSettings settings) {
+            QuizSession session = quizSessionRepository.findBySessionCode(sessionCode)
+                    .orElseThrow(() -> new NotFoundException("Session not found for code: " + sessionCode));
+
+            if (session.getStatus() != Status.WAITING)
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Session is not in waiting status.");
+
+
+            if (settings != null) {
+                if (settings.getScheduledStartTime() != null) {
+                    session.setScheduledStartTime(settings.getScheduledStartTime());
+                }
+                if (settings.getScheduledEndTime() != null) {
+                    session.setScheduledEndTime(settings.getScheduledEndTime());
+                }
+                if (settings.getMode() != null) {
+                    session.setMode(QuizMode.valueOf(settings.getMode()));
+                }
+                if (settings.getMaxAttempts() != null) {
+                    session.setMaxAttempts(settings.getMaxAttempts());
+                }
+                if (settings.getAllowJoinInProgress() != null) {
+                    session.setAllowJoinInProgress(settings.getAllowJoinInProgress());
+                }
+                if (settings.getShuffleQuestions() != null) {
+                    session.setShuffleQuestions(settings.getShuffleQuestions());
+                }
+                if (settings.getShowCorrectAnswers() != null) {
+                    session.setShowCorrectAnswers(settings.getShowCorrectAnswers());
+                }
+                if (settings.getDefaultQuestionTimeLimit() != null) {
+                    session.setDefaultQuestionTimeLimit(settings.getDefaultQuestionTimeLimit());
+                }
+                if (settings.getMaxParticipants() != null) {
+                    session.setMaxParticipants(settings.getMaxParticipants());
+                }
+
+                quizSessionRepository.save(session);
+            }
+
+            // ✅ FIXED: Check if we should start now or schedule for later
+            LocalDateTime now = LocalDateTime.now();
+            LocalDateTime scheduledStart = session.getScheduledStartTime();
+
+            if (scheduledStart != null && scheduledStart.isAfter(now)) {
+                // Schedule start for later
+                long delaySeconds = java.time.Duration.between(now, scheduledStart).getSeconds();
+
+                log.info("Session {} scheduled to start at {} (in {} seconds)",
+                        sessionCode, scheduledStart, delaySeconds);
+
+                // Broadcast scheduled message
+                webSocketService.broadcastGameState(
+                        session.getSessionCode(),
+                        new GameStateMessage(
+                                session.getSessionCode(),
+                                session.getHostName(),
+                                Status.WAITING,
+                                "SESSION_SCHEDULED",
+                                0,
+                                session.getTotalQuestions(),
+                                null,
+                                "Quiz scheduled to start at " + scheduledStart
+                        )
+                );
+
+                // Schedule the actual start
+                scheduler.schedule(() -> {
+                    try {
+                        actuallyStartSession(session);
+                    } catch (Exception e) {
+                        log.error("Error starting scheduled session {}", sessionCode, e);
+                    }
+                }, delaySeconds, TimeUnit.SECONDS);
+
+                return quizSessionMapper.toSessionResponse(session);
+            } else {
+                // Start immediately
+                return actuallyStartSession(session);
+            }
+        }
+
+        private SessionResponse actuallyStartSession(QuizSession session) {
+            session.setStatus(Status.IN_PROGRESS);
+            session.setStartTime(LocalDateTime.now());
+            session.setCurrentQuestion(0);
+            quizSessionRepository.save(session);
+
+            // Mark active
+            String activeKey = SESSION_ACTIVE_PREFIX + session.getId();
+            redisTemplate.opsForValue().set(activeKey, "true");
+            redisTemplate.expire(activeKey, java.time.Duration.ofHours(24));
+
+            log.info("Started session {} (Code: {}) in {} mode",
+                    session.getId(), session.getSessionCode(), session.getMode());
+
+            webSocketService.broadcastGameState(
+                    session.getSessionCode(),
+                    new GameStateMessage(
+                            session.getSessionCode(),
+                            session.getHostName(),
+                            Status.IN_PROGRESS,
+                            "SESSION_STARTED",
+                            0,
+                            session.getTotalQuestions(),
+                            null,
+                            "Quiz started! Get ready!"
+                    )
+            );
+
+            // ✅ ADDED: Schedule auto-end if scheduled end time is set
+            if (session.getScheduledEndTime() != null) {
+                LocalDateTime now = LocalDateTime.now();
+                LocalDateTime scheduledEnd = session.getScheduledEndTime();
+
+                if (scheduledEnd.isAfter(now)) {
+                    long delaySeconds = java.time.Duration.between(now, scheduledEnd).getSeconds();
+
+                    log.info("Session {} scheduled to end at {} (in {} seconds)",
+                            session.getSessionCode(), scheduledEnd, delaySeconds);
+
+                    scheduler.schedule(() -> {
+                        try {
+                            log.info("Auto-ending session {} at scheduled time", session.getSessionCode());
+                            endSession(session.getSessionCode());
+                        } catch (Exception e) {
+                            log.error("Error ending scheduled session {}", session.getSessionCode(), e);
+                        }
+                    }, delaySeconds, TimeUnit.SECONDS);
+                }
+            }
+
+            if (session.getMode() == QuizMode.SYNC) {
+                log.info("Session {} is SYNC mode — waiting for host to advance questions", session.getSessionCode());
+            } else {
+                // ASYNC mode → send Q1 to participants
+                scheduler.schedule(() -> {
+                    List<Participant> participants = participantRepository.findBySessionIdAndIsActiveTrue(session.getId());
+                    log.info("ASYNC: Sending first question to {} participants in session {}",
+                            participants.size(), session.getSessionCode());
+                    for (Participant participant : participants) {
+                        sendNextQuestionToParticipant(participant.getId(), session.getSessionCode(), 1);
+                    }
+                }, 2, TimeUnit.SECONDS);
+            }
+
+            return quizSessionMapper.toSessionResponse(session);
+        }
 
     // =================== START SESSION ===================
     @Override
@@ -323,7 +473,7 @@ public class QuizSessionServiceImpl implements QuizSessionService, DisposableBea
                 List<Participant> participants = participantRepository.findBySessionIdAndIsActiveTrue(session.getId());
                 log.info("ASYNC: Sending first question to {} participants in session {}", participants.size(), sessionCode);
                 for (Participant participant : participants) {
-                    sendNextQuestionToParticipant(participant.getId(), session.getId(), 1);
+                    sendNextQuestionToParticipant(participant.getId(), sessionCode, 1);
                 }
             }, 2, TimeUnit.SECONDS);
         }
@@ -332,42 +482,51 @@ public class QuizSessionServiceImpl implements QuizSessionService, DisposableBea
     }
 
 
-    private void checkSessionCompletion(QuizSession session) {
-        try {
-            String activeKey = SESSION_ACTIVE_PREFIX + session.getId();
-            String isActive = redisTemplate.opsForValue().get(activeKey);
+        private void checkSessionCompletion(QuizSession session) {
+            try {
+                String activeKey = SESSION_ACTIVE_PREFIX + session.getId();
+                String isActive = redisTemplate.opsForValue().get(activeKey);
 
-            if (!"true".equals(isActive)) {
-                log.debug("Session {} is not marked as active, skipping completion check", session.getId());
-                return;
+                if (!"true".equals(isActive)) {
+                    log.debug("Session {} is not marked as active, skipping completion check", session.getId());
+                    return;
+                }
+
+                // ✅ FIXED: Don't auto-end if scheduled end time is set and not reached
+                if (session.getScheduledEndTime() != null) {
+                    LocalDateTime now = LocalDateTime.now();
+                    if (now.isBefore(session.getScheduledEndTime())) {
+                        log.debug("Session {} has scheduled end time {}, not auto-ending yet",
+                                session.getId(), session.getScheduledEndTime());
+                        return;
+                    }
+                }
+
+                List<Participant> participants = participantRepository.findBySessionIdAndIsActiveTrue(session.getId());
+
+                if (participants.isEmpty()) {
+                    log.debug("No participants in session {}, not ending session", session.getId());
+                    return;
+                }
+
+                boolean allCompleted = participants.stream().allMatch(participant -> {
+                    String progressKey = PARTICIPANT_PROGRESS_PREFIX + participant.getId();
+                    String progress = redisTemplate.opsForValue().get(progressKey);
+                    int currentQuestion = progress != null ? Integer.parseInt(progress) : 0;
+                    return currentQuestion > session.getTotalQuestions();
+                });
+
+                log.debug("Session {} completion check: {} participants, all completed: {}",
+                        session.getId(), participants.size(), allCompleted);
+
+                if (allCompleted) {
+                    log.info("All participants completed session {}, ending session", session.getId());
+                    endSession(session.getSessionCode());
+                }
+            } catch (Exception e) {
+                log.error("Error checking session completion for session {}", session.getId(), e);
             }
-
-            List<Participant> participants = participantRepository.findBySessionIdAndIsActiveTrue(session.getId());
-
-            if (participants.isEmpty()) {
-                log.debug("No participants in session {}, not ending session", session.getId());
-                return;
-            }
-
-            boolean allCompleted = participants.stream().allMatch(participant -> {
-                String progressKey = PARTICIPANT_PROGRESS_PREFIX + participant.getId();
-                String progress = redisTemplate.opsForValue().get(progressKey);
-                int currentQuestion = progress != null ? Integer.parseInt(progress) : 0;
-                return currentQuestion > session.getTotalQuestions();
-            });
-
-            log.debug("Session {} completion check: {} participants, all completed: {}",
-                    session.getId(), participants.size(), allCompleted);
-
-            if (allCompleted) {
-                log.info("All participants completed session {}, ending session", session.getId());
-                endSession(session.getSessionCode());
-            }
-        } catch (Exception e) {
-            log.error("Error checking session completion for session {}", session.getId(), e);
         }
-    }
-
     // =================== SUBMIT ANSWER ===================
     @Override
     @Transactional
@@ -467,7 +626,7 @@ public class QuizSessionServiceImpl implements QuizSessionService, DisposableBea
 
         // If ASYNC: immediately send next question to this participant
         if (session.getMode() == QuizMode.ASYNC) {
-            scheduler.schedule(() -> sendNextQuestionToParticipant(participantId, session.getId(), currentQuestionNumber + 1),
+            scheduler.schedule(() -> sendNextQuestionToParticipant(participantId, sessionCode, currentQuestionNumber + 1),
                     2, TimeUnit.SECONDS);
         } else {
             // SYNC: host controls progression; do not auto-send next question
@@ -519,7 +678,7 @@ public class QuizSessionServiceImpl implements QuizSessionService, DisposableBea
 
         // If session is in progress AND ASYNC: send first question to this joining participant
         if (session.getStatus() == Status.IN_PROGRESS && session.getMode() == QuizMode.ASYNC) {
-            scheduler.schedule(() -> sendNextQuestionToParticipant(participant.getId(), session.getId(), 1), 1, TimeUnit.SECONDS);
+            scheduler.schedule(() -> sendNextQuestionToParticipant(participant.getId(), sessionCode, 1), 1, TimeUnit.SECONDS);
         }
 
         // Broadcast participants
@@ -648,7 +807,7 @@ public class QuizSessionServiceImpl implements QuizSessionService, DisposableBea
         String questionId = redisTemplate.opsForList().index(questionsKey, nextQuestionNum - 1);
 
         if (questionId == null) {
-            // No more questions → end session
+
             endSession(sessionCode);
             return null;
         }
@@ -717,11 +876,16 @@ public class QuizSessionServiceImpl implements QuizSessionService, DisposableBea
     }
 
     @Override
-    public SessionResponse setAllowJoinInProgress(String sessionCode, boolean allow) {
-        QuizSession session = quizSessionRepository.findBySessionCode(sessionCode)
+    public SessionResponse setAllowJoinInProgress(String sessionId, boolean allow) {
+        QuizSession session = quizSessionRepository.findBySessionCode(sessionId)
                 .orElseThrow(() -> new NotFoundException("Session not found"));
         session.setAllowJoinInProgress(allow);
         quizSessionRepository.save(session);
         return quizSessionMapper.toSessionResponse(session);
+    }
+
+    @Override
+    public SessionResponse toSessionResponse(QuizSession quizSession) {
+        return quizSessionMapper.toSessionResponse(quizSession);
     }
 }
